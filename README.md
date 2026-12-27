@@ -7,7 +7,7 @@
 
 사용자가 겪는 불편을 끝까지 따라가 원인을 찾고 해결합니다.
 
-**[Portfolio](https://zoohiz.github.io)** &nbsp;·&nbsp; **[Tech Blog](https://zoohiz.github.io/blog/)** &nbsp;·&nbsp; **[Today I Learned](https://zoohiz.github.io/TIL/)** &nbsp;·&nbsp; **[Resume](https://zoohiz.github.io/%EC%A0%95%EC%A3%BC%ED%9D%AC-%EC%9D%B4%EB%A0%A5%EC%84%9C)** &nbsp;·&nbsp; **[dodyo0293@gmail.com](mailto:dodyo0293@gmail.com)**
+**[Portfolio](https://zoohiz.github.io)** &nbsp;·&nbsp; **[Tech Blog](https://zoohiz.github.io/blog/)** &nbsp;·&nbsp; **[Today I Learned](https://zoohiz.github.io/TIL/)** &nbsp;·&nbsp; **[Resume](https://zoohiz.github.io/%EC%A0%95%EC%A3%BC%ED%9D%AC-%EC%9D%B4%EB%A0%A5%EC%84%9C)** &nbsp;·&nbsp; **[LinkedIn](https://www.linkedin.com/in/zoohiz)** &nbsp;·&nbsp; **[dodyo0293@gmail.com](mailto:dodyo0293@gmail.com)**
 
 ## Projects.
 
