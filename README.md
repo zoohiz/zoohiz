@@ -37,12 +37,7 @@
 
 **[IssuRO](https://zoohiz.github.io/projects/issuro/)** &nbsp;·&nbsp; **[LOCORI](https://zoohiz.github.io/projects/locori/)** &nbsp;·&nbsp; **[GRAVIT](https://zoohiz.github.io/projects/gravit/)** &nbsp;·&nbsp; **[Washed](https://zoohiz.github.io/projects/washed/)**
 
-### Tech Blog.
+### Next station.
 
-<!-- posts:start -->
-
-- <a href="https://zoohiz.github.io/2026/12/26/locori-recommendation-bundles.html">추천 세 칸에 방문 기반이 안 보였다</a> · LOCORI
-- <a href="https://zoohiz.github.io/2026/12/26/issuro-github-app.html">권한을 줄이려다 구조를 바꿨다</a> · IssuRO
-- <a href="https://zoohiz.github.io/2026/12/26/locori-bulk-notification.html">회원 1만 명 알림 저장, SQL 20,001번을 1번으로</a> · LOCORI
-
-<!-- posts:end -->
+**[Re:There](https://github.com/U-SWAGGER/rethere-app)** &nbsp;드라마와 영화 촬영지를 다시 찾아가는 서비스
+<br><sub>팀 프로젝트 · 개발 중</sub>
