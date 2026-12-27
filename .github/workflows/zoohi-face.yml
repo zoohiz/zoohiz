@@ -1,0 +1,48 @@
+name: zoohi 표정 바꾸기
+
+# 한국 시간 20시 ~ 6시에는 졸린 눈, 그 밖에는 뜬 눈.
+# 그림은 face 브랜치에 커밋 하나로만 두어 main 기록이 쌓이지 않게 한다.
+on:
+  schedule:
+    - cron: "2 * * * *" # 1시간마다 확인하고, 표정이 바뀔 때만 올린다
+  workflow_dispatch:
+    inputs:
+      face:
+        description: 시험할 표정
+        type: choice
+        options: [auto, awake, sleepy]
+        default: auto
+
+permissions:
+  contents: write
+
+concurrency: zoohi-face
+
+jobs:
+  face:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 표정 고르고 바뀌었을 때만 올리기
+        env:
+          FACE: ${{ inputs.face || 'auto' }}
+        run: |
+          if [ "$FACE" = auto ]; then
+            hour=$(TZ=Asia/Seoul date +%-H)
+            if [ "$hour" -ge 20 ] || [ "$hour" -lt 6 ]; then FACE=sleepy; else FACE=awake; fi
+          fi
+          echo "표정: $FACE"
+          cp "assets/header-$FACE.svg" "$RUNNER_TEMP/header.svg"
+          if git fetch -q --depth 1 origin face 2>/dev/null; then
+            git show FETCH_HEAD:header.svg > "$RUNNER_TEMP/now.svg" || true
+            if cmp -s "$RUNNER_TEMP/now.svg" "$RUNNER_TEMP/header.svg"; then echo "그대로"; exit 0; fi
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan face
+          git rm -rfq .
+          cp "$RUNNER_TEMP/header.svg" header.svg
+          git add header.svg
+          git commit -qm "zoohi: $FACE"
+          git push -qf origin face
