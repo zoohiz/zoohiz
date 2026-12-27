@@ -16,5 +16,6 @@
 
 ### <img src="./assets/dot-gap.svg" width="12" alt=""> Next station.
 
-**Re:There** &nbsp;“다시 그곳에”
-<br><sub>팀 프로젝트</sub>
+**[Re:There](https://github.com/U-SWAGGER/rethere-app)** &nbsp;“다시 그곳에”
+<br>예전 드라마와 영화의 촬영지를 찾아, 그때와 지금을 이어 주는 서비스
+<br><sub>팀 프로젝트 · 개발 중</sub>
