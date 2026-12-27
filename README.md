@@ -6,15 +6,15 @@
 
 <sub>Java · Spring Boot · JPA · React · TypeScript · MySQL · PostgreSQL</sub>
 
-## <img src="./assets/icon-station.svg" width="46" alt=""> Projects.
+### <img src="./assets/dot.svg" width="12" alt=""> Projects.
 
 <p>
   <a href="https://zoohiz.github.io/projects/"><img src="./assets/metro.svg" width="100%" alt="열차가 역마다 서며 프로젝트를 보여 주는 노선도: IssuRO, LOCORI, GRAVIT, Washed"></a>
 </p>
 
-**[IssuRO](https://zoohiz.github.io/projects/issuro/)** &nbsp;·&nbsp; **[LOCORI](https://zoohiz.github.io/projects/locori/)** &nbsp;·&nbsp; **[GRAVIT](https://zoohiz.github.io/projects/gravit/)** &nbsp;·&nbsp; **[Washed](https://zoohiz.github.io/projects/washed/)**
+<sub><a href="https://zoohiz.github.io/projects/issuro/"><b>IssuRO</b></a> &nbsp;·&nbsp; <a href="https://zoohiz.github.io/projects/locori/"><b>LOCORI</b></a> &nbsp;·&nbsp; <a href="https://zoohiz.github.io/projects/gravit/"><b>GRAVIT</b></a> &nbsp;·&nbsp; <a href="https://zoohiz.github.io/projects/washed/"><b>Washed</b></a></sub>
 
-## <img src="./assets/icon-next.svg" width="46" alt=""> Next station.
+### <img src="./assets/dot-gap.svg" width="12" alt=""> Next station.
 
 **Re:There** &nbsp;“다시 그곳에”
 <br><sub>팀 프로젝트</sub>
