@@ -16,9 +16,13 @@ end
 
 def text(value) = CGI.escapeHTML(value.to_s.strip.gsub(/\s+/, " ")).gsub(/([\[\]*_`\\])/) { "\\#{$1}" }
 
-def title(n)
-  repo = n["repo"].to_s.strip
-  repo.match?(%r{\Ahttps://[^\s()<>"]+\z}) ? "**[#{text(n["name"])}](#{repo})**" : "**#{text(n["name"])}**"
+def title(n) = "**#{text(n["name"])}**"
+
+# 글자 링크는 GitHub가 파란 밑줄을 붙여서 버튼 그림으로 넣는다
+def repo(n)
+  url = n["repo"].to_s.strip
+  return "" unless url.match?(%r{\Ahttps://[^\s()<>"]+\z})
+  "<a href=\"#{CGI.escapeHTML(url)}\"><img src=\"./assets/link-repo.svg\" height=\"32\" alt=\"#{CGI.escapeHTML(n["name"].to_s.strip)} GitHub 저장소\"></a>"
 end
 
 def kind(n) = "<sub>#{n["type"] == "personal" ? "개인" : "팀"} 프로젝트 · 개발 중</sub>"
@@ -27,9 +31,9 @@ body =
   if list.size == 1
     n = list.first
     tagline = text(n["tagline"])
-    [title(n) + (tagline.empty? ? "" : " &nbsp;“#{tagline}”"), text(n["summary"]), kind(n)].reject(&:empty?).join("\n<br>")
+    [title(n) + (tagline.empty? ? "" : " &nbsp;“#{tagline}”"), text(n["summary"]), kind(n)].reject(&:empty?).join("\n<br>") + (repo(n).empty? ? "" : "\n\n#{repo(n)}")
   else
-    rows = list.first(SHOW).map { |n| ["#{title(n)} &nbsp;#{kind(n)}", text(n["summary"])].reject(&:empty?).join("\n<br>") }
+    rows = list.first(SHOW).map { |n| ["#{title(n)} &nbsp;#{kind(n)}", text(n["summary"]), repo(n)].reject(&:empty?).join("\n<br>") }
     rest = list.size - SHOW
     rows << "<sub><a href=\"https://zoohiz.github.io/projects/\">외 #{rest}개</a></sub>" if rest.positive?
     rows.join("\n\n")
