@@ -1,0 +1,32 @@
+name: Tech Blog 목록 갱신
+
+on:
+  schedule:
+    - cron: "23 */6 * * *" # 6시간마다
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: update-posts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: zoohiz/zoohiz.github.io
+          path: .portfolio
+          sparse-checkout: _posts
+          persist-credentials: false
+      - run: ruby .github/scripts/update_posts.rb .portfolio README.md
+      - name: 바뀌었을 때만 커밋
+        run: |
+          git diff --quiet -- README.md && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Tech Blog 목록 갱신" -- README.md
+          git push
