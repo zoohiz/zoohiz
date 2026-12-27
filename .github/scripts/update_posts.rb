@@ -23,9 +23,8 @@ posts = Dir.glob(File.join(portfolio, "_posts", "*.{md,markdown}")).filter_map d
 
   url = "#{SITE}/#{time.strftime('%Y/%m/%d')}/#{ERB::Util.url_encode(name[2])}.html"
   title = data["title"].to_s.split(" — ").first
-  result = data["key"] ? [data["key_label"], data["key"]].compact.join(" ") : data["description"]
-  note = [data["project"], result].compact.map { |v| html(v) }.join(" · ")
-  { time: time, line: "- <a href=\"#{url}\">#{html(title)}</a><br><sub>#{note}</sub>" }
+  note = html(data["project"])
+  { time: time, line: "- <a href=\"#{url}\">#{html(title)}</a> &nbsp;<sub>#{note}</sub>" }
 end
 abort "글을 하나도 찾지 못해 README를 바꾸지 않습니다" if posts.empty?
 
