@@ -9,27 +9,33 @@
 
 **[Portfolio](https://zoohiz.github.io)** &nbsp;·&nbsp; **[Tech Blog](https://zoohiz.github.io/blog/)** &nbsp;·&nbsp; **[Resume](https://zoohiz.github.io/%EC%A0%95%EC%A3%BC%ED%9D%AC-%EC%9D%B4%EB%A0%A5%EC%84%9C)**
 
+<sub>Java · Spring Boot · JPA · React · TypeScript · MySQL · PostgreSQL</sub>
+
 ### Projects.
 
 <table>
   <tbody><tr>
     <td width="50%" valign="top">
       <a href="https://zoohiz.github.io/projects/issuro/"><img src="./assets/issuro.jpg" width="100%" alt="IssuRO 첫 화면"></a>
-      <br><a href="https://zoohiz.github.io/projects/issuro/"><b>IssuRO</b></a> &nbsp;이슈를 지하철 노선도로
+      <br><a href="https://zoohiz.github.io/projects/issuro/"><b>IssuRO</b></a>
+      <br><sub>기획 · 디자인 · 개발</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://zoohiz.github.io/projects/locori/"><img src="./assets/locori.jpg" width="100%" alt="LOCORI 소개 그림"></a>
-      <br><a href="https://zoohiz.github.io/projects/locori/"><b>LOCORI</b></a> &nbsp;골목 가게들의 예약 CRM
+      <br><a href="https://zoohiz.github.io/projects/locori/"><b>LOCORI</b></a>
+      <br><sub>코스 추천 · 쿠폰 · API 계약</sub>
     </td>
   </tr></tbody>
   <tbody><tr>
     <td width="50%" valign="top">
       <a href="https://zoohiz.github.io/projects/gravit/"><img src="./assets/gravit.jpg" width="100%" alt="GRAVIT 우주정거장 화면"></a>
-      <br><a href="https://zoohiz.github.io/projects/gravit/"><b>GRAVIT</b></a> &nbsp;팀 활동을 3D 우주정거장으로
+      <br><a href="https://zoohiz.github.io/projects/gravit/"><b>GRAVIT</b></a>
+      <br><sub>데이터 계층 · 진입 화면 · HUD</sub>
     </td>
     <td width="50%" valign="top">
       <a href="https://zoohiz.github.io/projects/washed/"><img src="./assets/washed.jpg" width="100%" alt="Washed 소개 그림"></a>
-      <br><a href="https://zoohiz.github.io/projects/washed/"><b>Washed</b></a> &nbsp;기숙사 세탁기 원격 줄서기
+      <br><a href="https://zoohiz.github.io/projects/washed/"><b>Washed</b></a>
+      <br><sub>프로젝트 통합 · 인증 · 알림</sub>
     </td>
   </tr></tbody>
 </table>
@@ -38,12 +44,8 @@
 
 <!-- posts:start -->
 
-- <a href="https://zoohiz.github.io/2026/12/26/locori-recommendation-bundles.html">추천 세 칸에 방문 기반이 안 보였다</a> &nbsp;<sub>LOCORI</sub>
-- <a href="https://zoohiz.github.io/2026/12/26/issuro-github-app.html">권한을 줄이려다 구조를 바꿨다</a> &nbsp;<sub>IssuRO</sub>
-- <a href="https://zoohiz.github.io/2026/12/26/locori-bulk-notification.html">회원 1만 명 알림 저장, SQL 20,001번을 1번으로</a> &nbsp;<sub>LOCORI</sub>
+- <a href="https://zoohiz.github.io/2026/12/26/locori-recommendation-bundles.html">추천 세 칸에 방문 기반이 안 보였다</a> · LOCORI
+- <a href="https://zoohiz.github.io/2026/12/26/issuro-github-app.html">권한을 줄이려다 구조를 바꿨다</a> · IssuRO
+- <a href="https://zoohiz.github.io/2026/12/26/locori-bulk-notification.html">회원 1만 명 알림 저장, SQL 20,001번을 1번으로</a> · LOCORI
 
 <!-- posts:end -->
-
-### Skills.
-
-Java · Spring Boot · JPA · React · TypeScript · MySQL · PostgreSQL
