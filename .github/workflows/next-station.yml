@@ -1,0 +1,29 @@
+name: Next station 채우기
+
+# 포트폴리오의 _data/next.yml을 읽어 README의 Next station을 다시 쓴다.
+# 바뀐 것이 있을 때만 커밋하고, 파일을 못 읽으면 README를 그대로 둔다.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: next-station
+
+jobs:
+  next-station:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: 가져와서 바뀌었을 때만 올리기
+        run: |
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/next.yml" https://raw.githubusercontent.com/zoohiz/zoohiz.github.io/main/_data/next.yml
+          ruby scripts/next_station.rb "$RUNNER_TEMP/next.yml" README.md
+          if git diff --quiet README.md; then echo "그대로"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Next station 갱신" README.md
+          git push -q origin HEAD:main
