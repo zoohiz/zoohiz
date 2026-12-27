@@ -1,4 +1,4 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zoohiz/zoohiz/face/header.svg#pad"><img src="https://raw.githubusercontent.com/zoohiz/zoohiz/face/header.svg" width="100%" alt="깊이 고민하고, 함께 완성해 나가는 개발자이자 팀원, 정주희입니다"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/zoohiz/zoohiz/face/header.svg#pad"><img src="https://raw.githubusercontent.com/zoohiz/zoohiz/face/header.svg" width="100%" alt="깊이 고민하고, 함께 완성해 나가는 개발자이자 팀원 정주희입니다"></picture>
 
 <a href="https://zoohiz.github.io"><img src="./assets/link-portfolio.svg" height="32" alt="Portfolio"></a>
 <a href="https://zoohiz.github.io/blog/"><img src="./assets/link-blog.svg" height="32" alt="Tech Blog"></a>
