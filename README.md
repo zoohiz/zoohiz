@@ -7,7 +7,7 @@
 
 사용자가 겪는 불편을 끝까지 따라가 원인을 찾고 해결합니다.
 
-**[Portfolio](https://zoohiz.github.io)** &nbsp;·&nbsp; **[Tech Blog](https://zoohiz.github.io/blog/)** &nbsp;·&nbsp; **[Today I Learned](https://zoohiz.github.io/TIL/)** &nbsp;·&nbsp; **[dodyo0293@gmail.com](mailto:dodyo0293@gmail.com)**
+**[Portfolio](https://zoohiz.github.io)** &nbsp;·&nbsp; **[Tech Blog](https://zoohiz.github.io/blog/)** &nbsp;·&nbsp; **[Today I Learned](https://zoohiz.github.io/TIL/)** &nbsp;·&nbsp; **[Resume](https://zoohiz.github.io/%EC%A0%95%EC%A3%BC%ED%9D%AC-%EC%9D%B4%EB%A0%A5%EC%84%9C)** &nbsp;·&nbsp; **[dodyo0293@gmail.com](mailto:dodyo0293@gmail.com)**
 
 ## Projects.
 
@@ -48,9 +48,13 @@
 
 ## Tech Blog.
 
-- [추천 세 칸에 방문 기반이 안 보였다](https://zoohiz.github.io/2026/12/26/locori-recommendation-bundles.html)<br><sub>LOCORI · 방문 기반 추천이 보인 가게 15곳 중 1곳 → 12곳</sub>
-- [권한을 줄이려다 구조를 바꿨다](https://zoohiz.github.io/2026/12/26/issuro-github-app.html)<br><sub>IssuRO · 저장소 권한 쓰기 → 읽기 전용</sub>
-- [회원 1만 명 알림 저장, SQL 20,001번을 1번으로](https://zoohiz.github.io/2026/12/26/locori-bulk-notification.html)<br><sub>LOCORI · 평균 7.4초 → 0.1초</sub>
+<!-- posts:start -->
+
+- <a href="https://zoohiz.github.io/2026/12/26/locori-recommendation-bundles.html">추천 세 칸에 방문 기반이 안 보였다</a><br><sub>LOCORI · 첫 추천 묶음에 방문 기반이 보인 가게 (15곳 중) 1곳 → 12곳</sub>
+- <a href="https://zoohiz.github.io/2026/12/26/issuro-github-app.html">권한을 줄이려다 구조를 바꿨다</a><br><sub>IssuRO · 저장소 권한 쓰기 → 읽기 전용</sub>
+- <a href="https://zoohiz.github.io/2026/12/26/locori-bulk-notification.html">회원 1만 명 알림 저장, SQL 20,001번을 1번으로</a><br><sub>LOCORI · 행사 알림 저장 SQL 20,001 → 1</sub>
+
+<!-- posts:end -->
 
 ## Skills.
 
