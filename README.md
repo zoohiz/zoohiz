@@ -9,7 +9,7 @@
 ### <img src="./assets/dot.svg" width="12" alt=""> Projects.
 
 <p>
-  <a href="https://zoohiz.github.io/projects/"><img src="./assets/metro.svg" width="100%" alt="열차가 역마다 서며 프로젝트를 보여 주는 노선도: IssuRO, LOCORI, GRAVIT, Washed"></a>
+  <a href="https://zoohiz.github.io/projects/"><img src="https://raw.githubusercontent.com/zoohiz/zoohiz/face/metro.svg" width="100%" alt="열차가 역마다 서며 프로젝트를 보여 주는 노선도: IssuRO, LOCORI, GRAVIT, Washed"></a>
 </p>
 
 <a href="https://zoohiz.github.io/projects/issuro/"><img src="./assets/link-issuro.svg" height="32" alt="IssuRO"></a>
