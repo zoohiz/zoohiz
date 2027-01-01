@@ -1,0 +1,61 @@
+name: zoohi 시계
+
+# GitHub의 예약 실행(schedule)은 몇 시간씩 밀려서, 20시와 6시를 이 시계가 직접 맞춘다.
+# 다음 전환 시각까지 environment의 대기 타이머로 기다린다. (기다리는 동안 러너를 쓰지 않는다)
+# 마지막 30분쯤만 러너에서 기다렸다가 표정을 바꾸고, 다음 시계를 스스로 다시 켠다.
+# 시계가 멈추면 zoohi-face.yml의 예약 실행이 다시 켠다.
+# environment: zoohi-wait-480, zoohi-wait-120, zoohi-wait-30 (숫자는 대기 시간, 분)
+on:
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency: zoohi-clock
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      wait: ${{ steps.plan.outputs.wait }}
+    steps:
+      - name: 다음 전환까지 남은 시간 재기
+        id: plan
+        run: |
+          now=$(date +%s)
+          for at in "today 06:00" "today 20:00" "tomorrow 06:00"; do
+            next=$(TZ=Asia/Seoul date -d "$at" +%s)
+            if [ "$next" -gt "$now" ]; then break; fi
+          done
+          left=$(( (next - now) / 60 ))
+          echo "다음 전환: $(TZ=Asia/Seoul date -d "@$next" '+%F %T'), ${left}분 남음"
+          for m in 480 120 30; do
+            if [ "$left" -ge $((m + 3)) ]; then echo "wait=$m" >> "$GITHUB_OUTPUT"; exit 0; fi
+          done
+          echo "next=$next" >> "$GITHUB_OUTPUT"
+      - name: 시각에 맞춰 표정 바꾸기
+        if: steps.plan.outputs.next
+        env:
+          NEXT: ${{ steps.plan.outputs.next }}
+        run: |
+          left=$((NEXT + 1 - $(date +%s)))
+          if [ "$left" -gt 0 ]; then sleep "$left"; fi
+          gh workflow run zoohi-face.yml
+          gh workflow run zoohi-clock.yml
+
+  wait:
+    needs: plan
+    if: needs.plan.outputs.wait
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: zoohi-wait-${{ needs.plan.outputs.wait }}
+      deployment: false
+    steps:
+      - name: 다음 시계 켜기
+        run: gh workflow run zoohi-clock.yml
