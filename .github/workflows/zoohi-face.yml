@@ -1,6 +1,7 @@
 name: zoohi 표정 바꾸기
 
 # 한국 시간 20시 ~ 6시에는 졸린 눈과 밤 노선도, 그 밖에는 뜬 눈과 낮 노선도.
+# 20시와 6시에는 zoohi-clock.yml이 이 작업을 켠다. 아래 schedule은 시계가 멈췄을 때를 위한 예비다.
 # 그림은 face 브랜치에 커밋 하나로만 두어 main 기록이 쌓이지 않게 한다.
 on:
   schedule:
@@ -15,6 +16,7 @@ on:
 
 permissions:
   contents: write
+  actions: write # 멈춘 시계를 다시 켤 때 쓴다
 
 concurrency: zoohi-face
 
@@ -50,3 +52,10 @@ jobs:
           git add header.svg metro.svg
           git commit -qm "zoohi: $FACE"
           git push -qf origin face
+      - name: 시계가 멈췄으면 다시 켜기
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          on=$(gh run list --workflow zoohi-clock.yml --limit 10 --json status --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$on" -gt 0 ]; then echo "시계가 돌고 있음"; else gh workflow run zoohi-clock.yml; fi
